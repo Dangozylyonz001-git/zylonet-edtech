@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Zylonet Creative</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    
+    body { 
+      background-color: #050505; 
+      color: #ffffff; 
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: rgba(5, 5, 5, 0.95);
+      position: fixed;
+      top: 0; 
+      width: 100%;
+      z-index: 100;
+      border-bottom: 1px solid #1a1a1a;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo img { width: 45px; height: 45px; object-fit: contain; border-radius: 8px; }
+
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: #f5ba31; }
+
+    .btn-get-started {
+      background: #f5ba31;
+      color: #000000;
+      font-weight: 700;
+      padding: 10px 28px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      box-shadow: 0 0 15px rgba(245, 186, 49, 0.3);
+    }
+    .btn-get-started:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Main Content Layout */
+    main {
+      padding: 140px 6% 80px;
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .about-hero {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .about-hero h1 {
+      font-size: 2.8rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .about-hero h1 span { color: #f5ba31; }
+
+    .about-hero p {
+      color: #9ca3af;
+      font-size: 1.15rem;
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Core Pillars Grid */
+    .section-title {
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .section-title span { color: #f5ba31; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-bottom: 80px;
+    }
+
+    .pillar-card {
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-color: #f5ba31;
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      color: #f5ba31;
+      margin-bottom: 20px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Platform Highlights Banner */
+    .banner-box {
+      background: linear-gradient(135deg, #0d0d0d 0%, #17140b 100%);
+      border: 1px solid #332710;
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+
+    .banner-text { flex: 1.5; }
+    .banner-text h2 { font-size: 1.8rem; color: #fff; margin-bottom: 14px; }
+    .banner-text h2 span { color: #f5ba31; }
+    .banner-text p { color: #d1d5db; line-height: 1.7; font-size: 1rem; }
+
+    .banner-action { flex: 1; text-align: right; }
+    .btn-banner {
+      background: #f5ba31;
+      color: #000;
+      font-weight: bold;
+      padding: 14px 32px;
+      border-radius: 25px;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-banner:hover { opacity: 0.9; }
+
+    /* Styling for Founder Section */
+.founder-section {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+/* Card Container */
+.founder-card {
+  background-color: var(--bg-surface, #121212);
+  border: 1px solid var(--border-color, #262626);
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Circular Gold Avatar */
+.founder-image-wrapper {
+  flex-shrink: 0;
+}
+
+.founder-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary-gold, #c6a457);
+  box-shadow: 0 0 15px rgba(198, 164, 87, 0.2);
+}
+
+/* Founder Text Info */
+.founder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.founder-info h3 {
+  font-size: 1.6rem;
+  color: var(--primary-gold, #c6a457);
+}
+
+.founder-role {
+  font-size: 0.95rem;
+  color: var(--text-muted, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.founder-bio {
+  font-size: 1rem;
+  color: var(--text-silver, #e2e8f0);
+  line-height: 1.6;
+  max-width: 550px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .founder-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+  
+  .founder-info {
+    text-align: center;
+  }
+}
+
+    /* Replace this div with an actual <img> tag when you have your photo */
+    .founder-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: #222;
+      border: 3px solid #f5ba31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #f5ba31;
+      box-shadow: 0 0 20px rgba(245, 186, 49, 0.15);
+    }
+
+    .founder-content {
+      flex: 2;
+      min-width: 300px;
+      padding: 40px 50px;
+    }
+
+    .founder-content h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .founder-content h2 span { color: #f5ba31; }
+    
+    .founder-role {
+      color: #f5ba31;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+
+    .mv-block { margin-bottom: 20px; }
+    
+    .mv-block h4 {
+      color: #ffffff;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .mv-block h4 i { color: #f5ba31; }
+    
+    .mv-block p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1f1f1f;
+      padding: 24px 6%;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <a href="landing.html" class="brand-logo">
+      <img src="zylonet-icon.png" alt="Zylonet Logo">
+    </a>
+
+    <nav>
+      <a href="landing.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="signup.html">AI Lab</a>
+      <a href="community.html">Community</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+
+    <a href="signup.html" class="btn-get-started">Get Started</a>
+  </header>
+
+  <!-- About Section -->
+  <main>
+    <div class="about-hero">
+      <h1>Empowering Africa Through <span>Technology</span></h1>
+      <p>Zylonet Creative is an interactive education and innovation platform dedicated to training developers, designers, and tech entrepreneurs with AI-assisted learning tools.</p>
+    </div>
+
+    <h2 class="section-title">Our <span>Core Pillars</span></h2>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-brain"></i></div>
+        <h3>AI-Guided Mentorship</h3>
+        <p>Integrated local AI assistants give real-time feedback on code, design mockups, and business models.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>Interactive Workspaces</h3>
+        <p>In-browser live editors allow users to write code and instantly render web previews side-by-side.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Structured Tracks</h3>
+        <p>Curated learning modules focused on ICT, Web Development, UI/UX Design, and Entrepreneurship.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>Collaborative Network</h3>
+        <p>A community hub designed for builders to share projects, find team members, and join hackathons.</p>
+      </div>
+    </div>
+    <!-- Add this to your index.html -->
+<section class="founder-section">
+  <h2 class="section-title">Meet our Founder</h2>
+  
+  <div class="founder-card">
+    <div class="founder-image-wrapper">
+      <img src="my-picture.png" alt="Founder Photo" class="founder-img">
+    </div>
+    
+    <div class="founder-info">
+      <h3>Ndokwu Victor Noble Chikamso</h3>
+      <p class="founder-role">Founder & CEO</p>
+      <p class="founder-bio">
+        Passionate about empowering students through modern tech education, practical coding, and intelligent AI tools.
+      </p>
+    </div>
+  </div>
+</section>
+        
+        <div class="mv-block">
+          <h4><i class="fa-solid fa-bullseye"></i> The Mission</h4>
+          <p>To bridge the digital skills gap across Africa by providing accessible, AI-powered education and tools. We are dedicated to equipping the next generation of African creators, developers, and entrepreneurs with the practical skills they need to build sustainable digital businesses.</p>
+        </div>
+
+        <div class="mv-block">
+          <h4><i class="fa-solid fa-earth-africa"></i> The Vision</h4>
+          <p>To see Africa rise as a global hub of technological innovation, where local talent builds cutting-edge, localized solutions—like AgriTech platforms and B2B ecosystems—that solve real-world challenges and drive economic growth.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="banner-box">
+      <div class="banner-text">
+        <h2>Ready to start <span>building</span>?</h2>
+        <p>Explore our specialized learning tracks or open the AI Lab workspace to start creating directly in your browser.</p>
+      </div>
+      <div class="banner-action">
+        <a href="courses.html" class="btn-banner">Explore Courses</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Zylonet Creative. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

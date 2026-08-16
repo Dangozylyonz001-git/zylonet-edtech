@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community - Zylonet Creative</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    
+    body { 
+      background-color: #050505; 
+      color: #ffffff; 
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: rgba(5, 5, 5, 0.95);
+      position: fixed;
+      top: 0; 
+      width: 100%;
+      z-index: 100;
+      border-bottom: 1px solid #1a1a1a;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo img { width: 45px; height: 45px; object-fit: contain; border-radius: 8px; }
+
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: #f5ba31; }
+
+    .btn-get-started {
+      background: #f5ba31;
+      color: #000000;
+      font-weight: 700;
+      padding: 10px 28px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      box-shadow: 0 0 15px rgba(245, 186, 49, 0.3);
+    }
+    .btn-get-started:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Hero Section */
+    main {
+      padding: 130px 6% 60px;
+      flex: 1;
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .community-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .community-header h1 {
+      font-size: 2.5rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .community-header h1 span { color: #f5ba31; }
+
+    .community-header p {
+      color: #9ca3af;
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Grid Layout */
+    .community-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      gap: 28px;
+    }
+
+    /* Left Sidebar: Channels & Filters */
+    .channels-card {
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .channels-card h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f5ba31;
+      margin-bottom: 16px;
+    }
+
+    .channel-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .channel-list li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #9ca3af;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .channel-list li a:hover, .channel-list li a.active {
+      background: rgba(245, 186, 49, 0.1);
+      color: #f5ba31;
+    }
+
+    /* Middle Feed */
+    .feed { display: flex; flex-direction: column; gap: 20px; }
+
+    .post-card {
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 24px;
+      transition: border 0.2s;
+    }
+    .post-card:hover { border-color: #333; }
+
+    .post-author { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #222; display: flex; align-items: center; justify-content: center; color: #f5ba31; font-weight: bold; border: 1px solid #f5ba31; }
+    .author-info h4 { font-size: 0.95rem; color: #fff; }
+    .author-info span { font-size: 0.75rem; color: #6b7280; }
+
+    .post-title { font-size: 1.1rem; color: #f5ba31; margin-bottom: 8px; text-decoration: none; display: block; }
+    .post-content { color: #d1d5db; font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px; }
+
+    .post-actions { display: flex; gap: 20px; font-size: 0.85rem; color: #6b7280; border-top: 1px solid #1a1a1a; padding-top: 14px; }
+    .post-actions span { cursor: pointer; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .post-actions span:hover { color: #f5ba31; }
+
+    /* Right Sidebar: Events & Highlights */
+    .sidebar-widget {
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .sidebar-widget h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f5ba31;
+      margin-bottom: 16px;
+    }
+
+    .event-item {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .event-item:last-child { border: none; margin: 0; padding: 0; }
+    .event-title { font-size: 0.88rem; font-weight: bold; color: #fff; }
+    .event-date { font-size: 0.75rem; color: #f5ba31; margin-top: 4px; }
+
+    /* Footer */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1f1f1f;
+      padding: 24px 6%;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <a href="landing.html" class="brand-logo">
+      <img src="zylonet-icon.png" alt="Zylonet Logo">
+    </a>
+
+    <nav>
+      <a href="landing.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="signup.html">AI Lab</a>
+      <a href="community.html" class="active">Community</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <a href="signup.html" class="btn-get-started">Get Started</a>
+  </header>
+
+  <!-- Community Container -->
+  <main>
+    <div class="community-header">
+      <h1>Zylonet <span>Innovators Hub</span></h1>
+      <p>Connect with fellow African creators, share your AI & web projects, and collaborate in real-time.</p>
+    </div>
+
+    <div class="community-grid">
+      
+      <!-- Channels Navigation -->
+      <aside class="channels-card">
+        <h3>Discussion Topics</h3>
+        <ul class="channel-list">
+          <li><a href="#" class="active"><i class="fa-solid fa-fire"></i> All Discussions</a></li>
+          <li><a href="#"><i class="fa-solid fa-code"></i> #web-development</a></li>
+          <li><a href="#"><i class="fa-solid fa-paintbrush"></i> #ui-ux-design</a></li>
+          <li><a href="#"><i class="fa-solid fa-brain"></i> #ai-experiments</a></li>
+          <li><a href="#"><i class="fa-solid fa-rocket"></i> #showcase</a></li>
+          <li><a href="#"><i class="fa-solid fa-briefcase"></i> #entrepreneurship</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Feed -->
+      <section class="feed">
+        
+        <div class="post-card">
+          <div class="post-author">
+            <div class="avatar">KA</div>
+            <div class="author-info">
+              <h4>Kofi Mensah</h4>
+              <span>Posted 2 hours ago &bull; #showcase</span>
+            </div>
+          </div>
+          <a href="#" class="post-title">Built my first local AI code analyzer using the Zylonet AI Lab!</a>
+          <p class="post-content">I just completed the Web Dev track and connected Ollama to review HTML structures automatically. Check out the live demo and let me know your thoughts!</p>
+          <div class="post-actions">
+            <span><i class="fa-regular fa-thumbs-up"></i> 24 Likes</span>
+            <span><i class="fa-regular fa-comment"></i> 8 Comments</span>
+            <span><i class="fa-solid fa-share-nodes"></i> Share</span>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-author">
+            <div class="avatar">AM</div>
+            <div class="author-info">
+              <h4>Amina Diallo</h4>
+              <span>Posted 5 hours ago &bull; #ui-ux-design</span>
+            </div>
+          </div>
+          <a href="#" class="post-title">Seeking feedback on AgriTech dashboard wireframes</a>
+          <p class="post-content">Hey everyone! I'm designing a multi-role user dashboard for local farmers and distributors. Looking for feedback on color contrast and mobile navigation.</p>
+          <div class="post-actions">
+            <span><i class="fa-regular fa-thumbs-up"></i> 18 Likes</span>
+            <span><i class="fa-regular fa-comment"></i> 12 Comments</span>
+            <span><i class="fa-solid fa-share-nodes"></i> Share</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Events & Highlights -->
+      <aside>
+        <div class="sidebar-widget">
+          <h3>Upcoming Events</h3>
+          <div class="event-item">
+            <div class="event-title">African Innovators Hackathon 2026</div>
+            <div class="event-date"><i class="fa-regular fa-calendar"></i> Aug 28, 2026</div>
+          </div>
+          <div class="event-item">
+            <div class="event-date" style="margin-top: 10px;"><i class="fa-regular fa-calendar"></i> Sept 05, 2026</div>
+            <div class="event-title">Building B2B Apps with Local AI</div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>Community Guidelines</h3>
+          <p style="font-size: 0.8rem; color: #9ca3af; line-height: 1.5;">Keep conversations respectful, share constructive feedback, and collaborate openly to empower tech innovation.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Zylonet Creative. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

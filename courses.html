@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - Zylonet Creative</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    
+    body { 
+      background-color: #050505; 
+      color: #ffffff; 
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: rgba(5, 5, 5, 0.95);
+      position: fixed;
+      top: 0; 
+      width: 100%;
+      z-index: 100;
+      border-bottom: 1px solid #1a1a1a;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo img { width: 45px; height: 45px; object-fit: contain; border-radius: 8px; }
+
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: #f5ba31; }
+
+    .btn-get-started {
+      background: #f5ba31;
+      color: #000000;
+      font-weight: 700;
+      padding: 10px 28px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      box-shadow: 0 0 15px rgba(245, 186, 49, 0.3);
+    }
+    .btn-get-started:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 0 25px rgba(245, 186, 49, 0.5); }
+
+    /* Main Courses Page Content */
+    main {
+      padding: 140px 6% 80px;
+      flex: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h1 {
+      font-size: 2.8rem;
+      color: #ffffff;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .section-header h1 span { color: #f5ba31; }
+
+    .section-header p {
+      color: #9ca3af;
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .course-card {
+      background: #0f0f0f;
+      border: 1px solid #222222;
+      border-radius: 20px;
+      padding: 36px 28px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-card:hover {
+      border-color: #f5ba31;
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(245, 186, 49, 0.15);
+    }
+
+    .course-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: rgba(245, 186, 49, 0.1);
+      border: 1px solid rgba(245, 186, 49, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #f5ba31;
+      margin-bottom: 24px;
+    }
+
+    .course-card h3 {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .course-card p {
+      color: #9ca3af;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .course-link {
+      color: #f5ba31;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s;
+    }
+
+    .course-card:hover .course-link { gap: 12px; }
+
+    /* Footer */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1f1f1f;
+      padding: 30px 6%;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <a href="landing.html" class="brand-logo">
+      <img src="zylonet-icon.png" alt="Zylonet Logo">
+    </a>
+
+    <nav>
+      <a href="landing.html">Home</a>
+      <a href="courses.html" class="active">Courses</a>
+      <a href="signup.html">AI Lab</a>
+      <a href="community.html">Community</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <a href="signup.html" class="btn-get-started">Get Started</a>
+  </header>
+
+  <!-- Courses Section -->
+  <main>
+    <div class="section-header">
+      <h1>Explore Our <span>Learning Tracks</span></h1>
+      <p>Select a learning path below to access real-time interactive AI tutoring and full curriculum materials.</p>
+    </div>
+
+    <div class="courses-grid">
+      <div class="course-card">
+        <div>
+          <div class="course-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>ICT & Web Development</h3>
+          <p>Learn HTML, CSS, JavaScript, Python, and database design with instant AI code analysis and real-time guidance.</p>
+        </div>
+        <a href="index.html" class="course-link">Start Track <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="course-card">
+        <div>
+          <div class="course-icon"><i class="fa-solid fa-pen-nib"></i></div>
+          <h3>Graphic Design & UI/UX</h3>
+          <p>Master digital branding, layout design, visual hierarchy, and modern UI/UX design systems with creative AI feedback.</p>
+        </div>
+        <a href="index.html" class="course-link">Start Track <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="course-card">
+        <div>
+          <div class="course-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Entrepreneurship</h3>
+          <p>Build scalable startup business models, go-to-market strategies, and commercial plans tailored for African markets.</p>
+        </div>
+        <a href="index.html" class="course-link">Start Track <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="course-card">
+        <div>
+          <div class="course-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>Universal AI Learning</h3>
+          <p>Ask open-ended questions across mathematics, science, and general research using text and voice interactions.</p>
+        </div>
+        <a href="index.html" class="course-link">Start Track <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Zylonet Creative. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
